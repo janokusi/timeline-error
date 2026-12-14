@@ -1,0 +1,29 @@
+# Unity generirane mape
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE datoteke
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
+
+# Build in video za oddajo ne gresta v repo
+*.apk
+*.mp4
