@@ -1,7 +1,10 @@
 {
     "name": "TimelineError",
     "rootNamespace": "",
-    "references": [],
+        "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
