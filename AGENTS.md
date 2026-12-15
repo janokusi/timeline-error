@@ -26,6 +26,7 @@ Slice: the analyst reads case documents, collects clues, avoids Miss Minutes' ch
 - Never delete assets or scenes. Keep .meta files.
 - Document and clue text is written by the human. Use [PLACEHOLDER] text, never invent story.
 - A human commits. Do not run git commit.
+- The terminal is Windows PowerShell. Never use Linux commands or flags such as ls -la. Use Get-ChildItem and Get-Content.
 
 ## Not now
 No main menu, no save system, no sound, no animation, no extra levels.
