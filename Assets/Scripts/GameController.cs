@@ -97,14 +97,14 @@ public class GameController : MonoBehaviour
                 MinutesPanel.Show(minutesState);
                 EndPanel.Show($"CAUGHT in loop {Investigation.Loop}. Press R to reset the timeline.");
                 break;
-            case Ending.Obeyed:
-                EndPanel.Show("[PLACEHOLDER] Obey ending. YOU LOSE. Press R to restart.");
+                        case Ending.Obeyed:
+                EndPanel.Show("You prune the branch. Miss Minutes smiles. The life you wanted is gone. YOU LOSE. Press R to restart.");
                 break;
             case Ending.Resisted:
-                EndPanel.Show("[PLACEHOLDER] Resist ending. YOU WIN. Press R to restart.");
+                EndPanel.Show("You refuse the order. The branch lives, and so does the other you. YOU WIN. Press R to restart.");
                 break;
             case Ending.Escaped:
-                EndPanel.Show("[PLACEHOLDER] Risk ending. YOU WIN. Press R to restart.");
+                EndPanel.Show("You slip through the door and vanish into the branch. YOU WIN. Press R to restart.");
                 break;
         }
     }
