@@ -65,4 +65,45 @@ public class InvestigationTests
         Assert.IsFalse(investigation.TryCollect("C99"));
         Assert.IsFalse(investigation.IsCollected("C99"));
     }
+    [Test]
+    public void ResetLoopRemembersCollectedCluesAndBumpsLoop()
+    {
+        Investigation investigation = new Investigation();
+
+        investigation.TryCollect("C2");
+        investigation.TryCollect("C4");
+
+        Assert.AreEqual(2, investigation.KeyCluesFound);
+        Assert.AreEqual(1, investigation.Loop);
+        Assert.IsTrue(investigation.IsCollected("C2"));
+        Assert.IsTrue(investigation.IsCollected("C4"));
+
+        investigation.ResetLoop();
+
+        Assert.AreEqual(0, investigation.KeyCluesFound);
+        Assert.AreEqual(2, investigation.Loop);
+        Assert.IsFalse(investigation.IsCollected("C2"));
+        Assert.IsFalse(investigation.IsCollected("C4"));
+        Assert.IsTrue(investigation.IsRemembered("C2"));
+        Assert.IsTrue(investigation.IsRemembered("C4"));
+    }
+
+    [Test]
+    public void FullRestartClearsRememberedCluesAndResetsLoop()
+    {
+        Investigation investigation = new Investigation();
+
+        investigation.TryCollect("C2");
+        investigation.ResetLoop();
+
+        Assert.AreEqual(2, investigation.Loop);
+        Assert.IsTrue(investigation.IsRemembered("C2"));
+
+        investigation.FullRestart();
+
+        Assert.AreEqual(1, investigation.Loop);
+        Assert.IsFalse(investigation.IsRemembered("C2"));
+        Assert.IsFalse(investigation.IsCollected("C2"));
+        Assert.AreEqual(0, investigation.KeyCluesFound);
+    }
 }

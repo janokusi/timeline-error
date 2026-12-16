@@ -3,6 +3,7 @@ using System.Collections.Generic;
 public class Investigation
 {
     private readonly HashSet<string> collected = new HashSet<string>();
+    private readonly HashSet<string> remembered = new HashSet<string>();
 
     public int Loop { get; private set; } = 1;
 
@@ -52,6 +53,34 @@ public class Investigation
         }
 
         return collected.Contains(clueId);
+    }
+
+    public void ResetLoop()
+    {
+        foreach (string clueId in collected)
+        {
+            remembered.Add(clueId);
+        }
+
+        collected.Clear();
+        Loop++;
+    }
+
+    public void FullRestart()
+    {
+        collected.Clear();
+        remembered.Clear();
+        Loop = 1;
+    }
+
+    public bool IsRemembered(string clueId)
+    {
+        if (string.IsNullOrEmpty(clueId))
+        {
+            return false;
+        }
+
+        return remembered.Contains(clueId);
     }
 
     public int KeyCluesFound

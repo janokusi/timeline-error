@@ -9,6 +9,8 @@ public class GameController : MonoBehaviour
 
     public MinutesPanel MinutesPanel { get; private set; }
 
+    public EndPanel EndPanel { get; private set; }
+
     private MinutesState minutesState;
     private bool newClue;
 
@@ -24,6 +26,9 @@ public class GameController : MonoBehaviour
 
         MinutesPanel = gameObject.AddComponent<MinutesPanel>();
         MinutesPanel.Build(DeskUI.CanvasTransform);
+
+        EndPanel = gameObject.AddComponent<EndPanel>();
+        EndPanel.Build(DeskUI.CanvasTransform);
     }
 
     private void Start()
@@ -38,6 +43,11 @@ public class GameController : MonoBehaviour
 
     public void CollectClue(string clueId)
     {
+        if (minutesState.Phase == MinutesPhase.Caught)
+        {
+            return;
+        }
+
         if (Investigation.TryCollect(clueId))
         {
             newClue = true;
@@ -53,8 +63,31 @@ public class GameController : MonoBehaviour
             ReadingClassified = current != null && current.IsClassified,
         };
 
+        if (minutesState.Phase == MinutesPhase.Caught)
+        {
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                Investigation.ResetLoop();
+                minutesState = MissMinutesBrain.Start();
+                newClue = false;
+                EndPanel.Hide();
+
+                if (CaseFile.Documents.Count > 0)
+                {
+                    DeskUI.OpenDocument(CaseFile.Documents[0]);
+                }
+            }
+
+            return;
+        }
+
         minutesState = MissMinutesBrain.Step(minutesState, senses, Time.deltaTime);
         newClue = false;
+
+        if (minutesState.Phase == MinutesPhase.Caught)
+        {
+            EndPanel.Show($"CAUGHT in loop {Investigation.Loop}. Press R to reset the timeline.");
+        }
 
         MinutesPanel.Show(minutesState);
     }
