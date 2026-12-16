@@ -12,7 +12,7 @@ Slice: the analyst reads case documents, collects clues, avoids Miss Minutes' ch
 - Assets/Scripts/Tuning.cs: every game number.
 - Assets/Scripts/CaseFile.cs: documents and clues (data only).
 - Assets/Scripts/Investigation.cs, MissMinutesBrain.cs: rules as plain C#, no UnityEngine types.
-- Assets/Scripts/GameController.cs, DeskUI.cs: MonoBehaviours, wiring and UI only.
+- Assets/Scripts/GameController.cs, DeskUI.cs, MinutesPanel.cs: MonoBehaviours, wiring and UI only.
 - Assets/Resources/Art/: AI-made sprites. Assets/Tests/EditMode/: tests.
 
 ## Rules
@@ -27,6 +27,7 @@ Slice: the analyst reads case documents, collects clues, avoids Miss Minutes' ch
 - Document and clue text is written by the human. Use [PLACEHOLDER] text, never invent story.
 - A human commits. Do not run git commit.
 - The terminal is Windows PowerShell 5.1. Run one command at a time, never use "&&". Never use Linux commands or flags such as ls -la. Use Get-ChildItem and Get-Content.
+- Never edit .unity scene files as text. Use the Unity MCP tools or ask the human.
 
 ## Not now
 No main menu, no save system, no sound, no animation, no extra levels.

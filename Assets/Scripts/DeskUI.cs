@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class DeskUI : MonoBehaviour
 {
     public GameController Controller { get; set; }
-
+    public Transform CanvasTransform => canvas.transform;
     private Canvas canvas;
     private RectTransform leftPanel;
     private RectTransform centrePanel;
@@ -20,6 +20,7 @@ public class DeskUI : MonoBehaviour
     private TextMeshProUGUI bodyText;
 
     private CaseFile.Document currentDocument;
+        public CaseFile.Document CurrentDocument => currentDocument;
     private int selectedDocumentIndex = -1;
 
     private static readonly Color PanelLeft = Hex("#232326");
@@ -150,7 +151,7 @@ public class DeskUI : MonoBehaviour
             return;
         }
 
-        Controller.Investigation.TryCollect(clue.Id);
+                Controller.CollectClue(clue.Id);;
         OpenDocument(currentDocument);
     }
 
