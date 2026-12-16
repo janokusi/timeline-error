@@ -33,7 +33,8 @@ When you are caught, R starts a new loop. Clues from earlier loops are crossed o
 ## Starting point
 
 My own game, built from an empty Unity 2D project, not the class starter. Game briefing: 1. Clone the repository: `git clone https://github.com/janokusi/ime-projekta.git`
-My own game, built from an empty Unity 2D project, not the class starter. Game briefing: "C:\Fakulteta za Dizajn, VK\Vizualne komunikacije 3. letnik\Erasmus 1st semester\Applied Artificial Intelligence\AI - Moment 1 _ Jan-Kušar.pdf"
+My own game, built from an empty Unity 2D project, not the class starter. Game briefing: https://canva.link/dognyzpy5yxze78
+
 
 ## Agent system
 
