@@ -8,7 +8,7 @@ This is an unofficial, non-commercial student project inspired by Marvel's Loki.
 
 You need Unity 6000.6.7f1 and Git.
 
-1. Clone the repository: `git clone <REPO LINK>`
+1. Clone the repository: `git clone <https://github.com/janokusi/timeline-error.git>`
 2. In Unity Hub choose Add, then Add project from disk, and select the cloned folder.
 3. Open the project. The first import takes a few minutes. If an MCP for Unity window opens, close it. The game does not need it.
 4. Open `Assets/Scenes/Main.unity`.
@@ -32,7 +32,8 @@ When you are caught, R starts a new loop. Clues from earlier loops are crossed o
 
 ## Starting point
 
-My own game, built from an empty Unity 2D project, not the class starter. Game briefing: <BRIEFING LINK>
+My own game, built from an empty Unity 2D project, not the class starter. Game briefing: 1. Clone the repository: `git clone https://github.com/janokusi/ime-projekta.git`
+My own game, built from an empty Unity 2D project, not the class starter. Game briefing: "C:\Fakulteta za Dizajn, VK\Vizualne komunikacije 3. letnik\Erasmus 1st semester\Applied Artificial Intelligence\AI - Moment 1 _ Jan-Kušar.pdf"
 
 ## Agent system
 
