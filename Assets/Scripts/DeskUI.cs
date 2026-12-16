@@ -126,7 +126,16 @@ public class DeskUI : MonoBehaviour
         foreach (CaseFile.Clue clue in currentDocument.Clues)
         {
             bool collected = Controller != null && Controller.Investigation.IsCollected(clue.Id);
-            string label = collected ? "[EVIDENCE] " + clue.Text : clue.Text;
+                        bool remembered = !collected && Controller != null && Controller.Investigation.IsRemembered(clue.Id);
+            string label = clue.Text;
+            if (collected)
+            {
+                label = "[EVIDENCE] " + clue.Text;
+            }
+            else if (remembered)
+            {
+                label = "<color=#FF5555><s>" + clue.Text + "</s></color>";
+            }
 
             Button button = MakeClueButton(label, clue);
             button.GetComponent<Image>().color = collected ? ButtonCollected : ButtonNormal;
