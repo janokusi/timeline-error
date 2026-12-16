@@ -18,8 +18,12 @@ public class TerminalPanel : MonoBehaviour
     private Button resistButton;
     private Button obeyButton;
 
+    private TextMeshProUGUI riskLabel;
+    private TextMeshProUGUI resistLabel;
+
     private GameController controller;
     private bool choicesOpen;
+    private int lastFound = -1;
 
     public void Build(Transform canvasTransform, GameController controller)
     {
@@ -30,12 +34,24 @@ public class TerminalPanel : MonoBehaviour
         resistButton = MakeButton(canvasTransform, "Resist", 210f, 280f, () => controller.Choose(Choice.Resist));
         obeyButton = MakeButton(canvasTransform, "Obey", 290f, 360f, () => controller.Choose(Choice.Obey));
 
+        riskLabel = riskButton.GetComponentInChildren<TextMeshProUGUI>();
+        resistLabel = resistButton.GetComponentInChildren<TextMeshProUGUI>();
+
         Close();
     }
 
-    public void SetCanResist(bool canResist)
+    public void SetKeyClues(int found)
     {
-        resistButton.interactable = canResist;
+        if (found == lastFound) return;
+        lastFound = found;
+
+        int resistShown = Mathf.Min(found, Tuning.KeyCluesNeeded);
+        resistButton.interactable = found >= Tuning.KeyCluesNeeded;
+        resistLabel.text = $"Resist ({resistShown} / {Tuning.KeyCluesNeeded} key clues)";
+
+        int riskShown = Mathf.Min(found, Tuning.RiskKeyCluesNeeded);
+        riskButton.interactable = found >= Tuning.RiskKeyCluesNeeded;
+        riskLabel.text = $"Take the risk ({riskShown} / {Tuning.RiskKeyCluesNeeded} key clue)";
     }
 
     public void Close()

@@ -111,7 +111,7 @@ public class GameController : MonoBehaviour
 
     private void Update()
     {
-        TerminalPanel.SetCanResist(Investigation.CanResist);
+                TerminalPanel.SetKeyClues(Investigation.KeyCluesFound);
 
         CaseFile.Document current = DeskUI.CurrentDocument;
         Senses senses = new Senses

@@ -23,12 +23,18 @@ public class DecisionTests
     [Test]
     public void RiskAtSuspicion49GivesEscaped()
     {
-        Assert.AreEqual(Ending.Escaped, Investigation.Decide(Choice.Risk, 0, 49f));
+        Assert.AreEqual(Ending.Escaped, Investigation.Decide(Choice.Risk, 1, 49f));
     }
 
     [Test]
     public void RiskAtSuspicion50GivesCaught()
     {
-        Assert.AreEqual(Ending.Caught, Investigation.Decide(Choice.Risk, 0, 50f));
+        Assert.AreEqual(Ending.Caught, Investigation.Decide(Choice.Risk, 1, 50f));
+    }
+
+    [Test]
+    public void RiskWithNoKeyCluesGivesNone()
+    {
+        Assert.AreEqual(Ending.None, Investigation.Decide(Choice.Risk, 0, 0f));
     }
 }

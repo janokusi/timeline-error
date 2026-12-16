@@ -121,7 +121,7 @@ public class Investigation
 
     public bool CanResist => KeyCluesFound >= Tuning.KeyCluesNeeded;
 
-    public static Ending Decide(Choice choice, int keyCluesFound, float suspicion)
+        public static Ending Decide(Choice choice, int keyCluesFound, float suspicion)
     {
         switch (choice)
         {
@@ -130,6 +130,10 @@ public class Investigation
             case Choice.Resist:
                 return keyCluesFound >= Tuning.KeyCluesNeeded ? Ending.Resisted : Ending.None;
             case Choice.Risk:
+                if (keyCluesFound < Tuning.RiskKeyCluesNeeded)
+                {
+                    return Ending.None;
+                }
                 return suspicion < Tuning.RiskEscapeMaxSuspicion ? Ending.Escaped : Ending.Caught;
             default:
                 return Ending.None;

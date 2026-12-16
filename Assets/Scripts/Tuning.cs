@@ -1,6 +1,7 @@
 public static class Tuning
 {
     public const int KeyCluesNeeded = 3;
+    public const int RiskKeyCluesNeeded = 1;
     public const int RiskEscapeMaxSuspicion = 50;
 
     public const float MinutesAwaySeconds = 6f;
