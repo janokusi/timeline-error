@@ -1,5 +1,21 @@
 using System.Collections.Generic;
 
+public enum Choice
+{
+    Obey,
+    Resist,
+    Risk
+}
+
+public enum Ending
+{
+    None,
+    Obeyed,
+    Resisted,
+    Escaped,
+    Caught
+}
+
 public class Investigation
 {
     private readonly HashSet<string> collected = new HashSet<string>();
@@ -104,4 +120,19 @@ public class Investigation
     }
 
     public bool CanResist => KeyCluesFound >= Tuning.KeyCluesNeeded;
+
+    public static Ending Decide(Choice choice, int keyCluesFound, float suspicion)
+    {
+        switch (choice)
+        {
+            case Choice.Obey:
+                return Ending.Obeyed;
+            case Choice.Resist:
+                return keyCluesFound >= Tuning.KeyCluesNeeded ? Ending.Resisted : Ending.None;
+            case Choice.Risk:
+                return suspicion < Tuning.RiskEscapeMaxSuspicion ? Ending.Escaped : Ending.Caught;
+            default:
+                return Ending.None;
+        }
+    }
 }

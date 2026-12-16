@@ -117,7 +117,8 @@ public class MinutesPanel : MonoBehaviour
         anchorMax.x = fill;
         barFillRect.anchorMax = anchorMax;
 
-        int rounded = Mathf.Min(Mathf.RoundToInt(state.Suspicion), Tuning.CaughtThreshold);        suspicionText.text = $"Suspicion {rounded} / {Tuning.CaughtThreshold}";
+        int rounded = Mathf.Min(Mathf.RoundToInt(state.Suspicion), Tuning.CaughtThreshold);        
+        suspicionText.text = $"Suspicion {rounded} / {Tuning.CaughtThreshold}";
     }
 
     private static Color PhaseColor(MinutesPhase phase)

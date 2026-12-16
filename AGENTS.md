@@ -27,6 +27,8 @@ Slice: the analyst reads case documents, collects clues, avoids Miss Minutes' ch
 - Document and clue text is written by the human. Use [PLACEHOLDER] text, never invent story.
 - A human commits. Do not run git commit.
 - The terminal is Windows PowerShell 5.1. Run one command at a time, never use "&&". Never use Linux commands or flags such as ls -la. Use Get-ChildItem and Get-Content.
+- The project path contains spaces. Use relative paths like Assets/Scripts, or put the full path in quotes.
+- The project path contains spaces. Use relative paths like Assets/Scripts, or put the full path in quotes.
 - Never edit .unity scene files as text. Use the Unity MCP tools or ask the human.
 
 ## Not now

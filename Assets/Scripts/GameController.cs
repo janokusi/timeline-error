@@ -9,10 +9,13 @@ public class GameController : MonoBehaviour
 
     public MinutesPanel MinutesPanel { get; private set; }
 
+    public TerminalPanel TerminalPanel { get; private set; }
+
     public EndPanel EndPanel { get; private set; }
 
     private MinutesState minutesState;
     private bool newClue;
+    private Ending ending;
 
     private void Awake()
     {
@@ -26,6 +29,9 @@ public class GameController : MonoBehaviour
 
         MinutesPanel = gameObject.AddComponent<MinutesPanel>();
         MinutesPanel.Build(DeskUI.CanvasTransform);
+
+        TerminalPanel = gameObject.AddComponent<TerminalPanel>();
+        TerminalPanel.Build(DeskUI.CanvasTransform, this);
 
         EndPanel = gameObject.AddComponent<EndPanel>();
         EndPanel.Build(DeskUI.CanvasTransform);
@@ -43,6 +49,11 @@ public class GameController : MonoBehaviour
 
     public void CollectClue(string clueId)
     {
+        if (ending != Ending.None)
+        {
+            return;
+        }
+
         if (minutesState.Phase == MinutesPhase.Caught)
         {
             return;
@@ -54,14 +65,77 @@ public class GameController : MonoBehaviour
         }
     }
 
+    public void Choose(Choice choice)
+    {
+        if (minutesState.Phase == MinutesPhase.Caught)
+        {
+            return;
+        }
+
+        if (ending != Ending.None)
+        {
+            return;
+        }
+
+        ending = Investigation.Decide(choice, Investigation.KeyCluesFound, minutesState.Suspicion);
+
+        switch (ending)
+        {
+            case Ending.None:
+                break;
+                        case Ending.Caught:
+                ending = Ending.None;
+                minutesState = new MinutesState
+                {
+                    Phase = MinutesPhase.Caught,
+                    PhaseTimer = minutesState.PhaseTimer,
+                    Suspicion = minutesState.Suspicion
+                };
+                MinutesPanel.Show(minutesState);
+                EndPanel.Show($"CAUGHT in loop {Investigation.Loop}. Press R to reset the timeline.");
+                break;
+            case Ending.Obeyed:
+                EndPanel.Show("[PLACEHOLDER] Obey ending. YOU LOSE. Press R to restart.");
+                break;
+            case Ending.Resisted:
+                EndPanel.Show("[PLACEHOLDER] Resist ending. YOU WIN. Press R to restart.");
+                break;
+            case Ending.Escaped:
+                EndPanel.Show("[PLACEHOLDER] Risk ending. YOU WIN. Press R to restart.");
+                break;
+        }
+    }
+
     private void Update()
     {
+        TerminalPanel.SetCanResist(Investigation.CanResist);
+
         CaseFile.Document current = DeskUI.CurrentDocument;
         Senses senses = new Senses
         {
             CollectedClue = newClue,
             ReadingClassified = current != null && current.IsClassified,
         };
+
+        if (ending != Ending.None)
+        {
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                Investigation.FullRestart();
+                ending = Ending.None;
+                minutesState = MissMinutesBrain.Start();
+                newClue = false;
+                EndPanel.Hide();
+                TerminalPanel.Close();
+
+                if (CaseFile.Documents.Count > 0)
+                {
+                    DeskUI.OpenDocument(CaseFile.Documents[0]);
+                }
+            }
+
+            return;
+        }
 
         if (minutesState.Phase == MinutesPhase.Caught)
         {
@@ -71,6 +145,7 @@ public class GameController : MonoBehaviour
                 minutesState = MissMinutesBrain.Start();
                 newClue = false;
                 EndPanel.Hide();
+                TerminalPanel.Close();
 
                 if (CaseFile.Documents.Count > 0)
                 {
