@@ -12,7 +12,7 @@ Slice: the analyst reads case documents, collects clues, avoids Miss Minutes' ch
 - Assets/Scripts/Tuning.cs: every game number.
 - Assets/Scripts/CaseFile.cs: documents and clues (data only).
 - Assets/Scripts/Investigation.cs, MissMinutesBrain.cs: rules as plain C#, no UnityEngine types.
-- Assets/Scripts/GameController.cs, DeskUI.cs, MinutesPanel.cs: MonoBehaviours, wiring and UI only.
+- Assets/Scripts/GameController.cs, DeskUI.cs, MinutesPanel.cs, TerminalPanel.cs, EndPanel.cs, DeskArt.cs: MonoBehaviours, wiring and UI only.
 - Assets/Resources/Art/: AI-made sprites. Assets/Tests/EditMode/: tests.
 
 ## Rules
