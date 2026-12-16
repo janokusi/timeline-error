@@ -23,8 +23,8 @@ public class DeskUI : MonoBehaviour
         public CaseFile.Document CurrentDocument => currentDocument;
     private int selectedDocumentIndex = -1;
 
-    private static readonly Color PanelLeft = Hex("#232326");
-    private static readonly Color PanelCentre = Hex("#2A2A2E");
+    private static readonly Color PanelLeft = Hex("#232326D9");
+    private static readonly Color PanelCentre = Hex("#2A2A2ED9");
     private static readonly Color ButtonNormal = Hex("#3A3A40");
     private static readonly Color ButtonSelected = Hex("#50505A");
     private static readonly Color ButtonCollected = Hex("#333F33");

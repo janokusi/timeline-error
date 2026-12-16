@@ -12,6 +12,7 @@ public class GameController : MonoBehaviour
     public TerminalPanel TerminalPanel { get; private set; }
 
     public EndPanel EndPanel { get; private set; }
+        public DeskArt DeskArt { get; private set; }
 
     private MinutesState minutesState;
     private bool newClue;
@@ -32,6 +33,8 @@ public class GameController : MonoBehaviour
 
         TerminalPanel = gameObject.AddComponent<TerminalPanel>();
         TerminalPanel.Build(DeskUI.CanvasTransform, this);
+                DeskArt = gameObject.AddComponent<DeskArt>();
+        DeskArt.Build(DeskUI.CanvasTransform);
 
         EndPanel = gameObject.AddComponent<EndPanel>();
         EndPanel.Build(DeskUI.CanvasTransform);
